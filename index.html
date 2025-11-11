@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanStay - Find Your Perfect Student Housing</title>
+    <link rel="stylesheet" href="css/style.css?v=2.0"></head>
+<body>
+    <header>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h1>UrbanStay</h1>
+        </div>
+        <div class="nav-links">
+            <a href="#listings">Find Housing</a>
+            <a href="#post-listing">Post Listing</a>
+            <a href="#roommates">Find Roommates</a>
+            <a href="#favorites">Favourites</a>
+            
+            <div id="auth-buttons">
+                <button class="btn-login" onclick="showLoginModal()">Login</button>
+                <button class="btn-register" onclick="showRegisterModal()">Register</button>
+            </div>
+            
+            <div id="user-menu">
+                <span id="user-name"></span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+</header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Find Your Home Away From Home</h2>
+                <p>Connect with verified student housing and roommates near your campus</p>
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search by location, price, or type...">
+                    <button id="search-btn" class="btn-primary">Search</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters Section -->
+        <section class="filters">
+            <div class="filter-group">
+                <label>Type:</label>
+                <select id="type-filter">
+                    <option value="">All Types</option>
+                    <option value="apartment">Apartment</option>
+                    <option value="shared_house">Shared House</option>
+                    <option value="single_room">Single Room</option>
+                    <option value="studio">Studio</option>
+                    <option value="1_bedroom">1 Bedroom</option>
+                    <option value="2_bedroom">2 Bedroom</option>
+                    <option value="bedsitter">Bedsitter</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Max Price:</label>
+                <input type="number" id="price-filter" placeholder="Max budget">
+            </div>
+            <div class="filter-group">
+                <label>Available From:</label>
+                <input type="date" id="date-filter">
+            </div>
+            <button id="apply-filters" class="btn-secondary">Apply Filters</button>
+        </section>
+
+        <!-- Listings Section -->
+        <section id="listings" class="listings">
+            <h3>Available Properties</h3>
+            <div id="listings-container" class="listings-grid">
+                <!-- Listings will be loaded here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Post Listing Form -->
+        <section id="post-listing" class="post-listing">
+            <h3>Post Your Listing</h3>
+            <form id="listing-form" class="listing-form">
+                <div class="form-group">
+                    <label for="title">Title:</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description:</label>
+                    <textarea id="description" name="description" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="price">Price (KSh):</label>
+                        <input type="number" id="price" name="price" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="type">Type:</label>
+                        <select id="type" name="type" required>
+                            <option value="apartment">Apartment</option>
+                            <option value="shared_house">Shared House</option>
+                            <option value="single_room">Single Room</option>
+                            <option value="studio">Studio</option>
+                            <option value="1_bedroom">1 Bedroom</option>
+                            <option value="2_bedroom">2 Bedroom</option>
+                            <option value="bedsitter">Bedsitter</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="address">Address:</label>
+                    <input type="text" id="address" name="address" required>
+                </div>
+                <div class="form-group">
+                    <label for="available_from">Available From:</label>
+                    <input type="date" id="available_from" name="available_from" required>
+                </div>
+                
+                <!-- Amenities Section -->
+                <div class="form-group">
+                    <label>Amenities:</label>
+                    <div class="amenities-grid" id="amenities-container">
+                        <!-- Amenities will be added by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Image Upload Section -->
+                <div class="form-group">
+                    <label>Images:</label>
+                    <div class="image-upload">
+                        <input type="file" id="image-upload" multiple accept="image/*" style="display: none;">
+                        <button type="button" class="btn-secondary" onclick="document.getElementById('image-upload').click()">
+                            Upload Images
+                        </button>
+                        <p>Select one or more images (max 5)</p>
+                        <div class="image-preview" id="image-preview"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Contact Info:</label>
+                    <input type="email" id="contact_email" name="contact_email" placeholder="Email" required>
+                    <input type="tel" id="contact_phone" name="contact_phone" placeholder="Phone">
+                </div>
+                <button type="submit" class="btn-primary">Post Listing</button>
+            </form>
+        </section>
+
+        <!-- Roommate Finder Section -->
+        <section id="roommates" class="roommates">
+            <h3>Find Roommates</h3>
+            <div class="roommate-requests">
+                <button class="btn-primary" onclick="showRoommateRequestModal()">Post Roommate Request</button>
+                <div id="roommate-requests-container" class="requests-grid">
+                    <!-- Roommate requests will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Favorites Section -->
+        <section id="favorites" class="favorites">
+            <h3>Your Favorites</h3>
+            <div id="favorites-container" class="listings-grid">
+                <!-- Favorite listings will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('loginModal')">&times;</span>
+        <h3>Sign In</h3>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input type="email" id="login-email" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" required>
+            </div>
+            <button type="submit" class="btn-primary">Sign In</button>
+            
+            <div class="form-links">
+                <p>Don't have an account? <a href="javascript:void(0)" onclick="closeModal('loginModal'); showRegisterModal();">Register</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <!-- Register Modal -->
+<div id="registerModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('registerModal')">&times;</span>
+        <h3>Create Account</h3>
+        <form id="register-form">
+            <div class="form-group">
+                <label for="register-name">Full Name</label>
+                <input type="text" id="register-name" required>
+            </div>
+            <div class="form-group">
+                <label for="register-email">Email Address</label>
+                <input type="email" id="register-email" required>
+            </div>
+            <div class="form-group">
+                <label for="register-phone">Phone Number</label>
+                <input type="tel" id="register-phone">
+            </div>
+            <div class="form-group">
+                <label for="register-user-type">Account Type</label>
+                <select id="register-user-type" required>
+                    <option value="student">Student</option>
+                    <option value="landlord">Landlord</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="register-password">Password</label>
+                <input type="password" id="register-password" required minlength="6">
+            </div>
+            <button type="submit" class="btn-primary">Create Account</button>
+            
+            <div class="form-links">
+                <p>Already have an account? <a href="javascript:void(0)" onclick="closeModal('registerModal'); showLoginModal();">Sign In</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <footer>
+        <p>&copy; 2025 CampusHomes. Helping students find their perfect home.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,847 @@
+/* css/style.css - Updated with Ksh and Compact Forms */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f9fa;
+}
+
+/* Fixed Navbar Styles */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+}
+
+.nav-brand h1 {
+    color: #2c5aa0;
+    font-size: 1.8rem;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+    white-space: nowrap;
+}
+
+.nav-links a:hover {
+    color: #2c5aa0;
+}
+
+#auth-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+#user-menu {
+    display: none;
+    align-items: center;
+    gap: 1rem;
+    background: #f8f9fa;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    border: 1px solid #e9ecef;
+    white-space: nowrap;
+}
+
+#user-name {
+    font-weight: 600;
+    color: #2c5aa0;
+}
+
+/* Button Styles */
+.btn-login, .btn-register, .btn-logout, .btn-primary, .btn-secondary {
+    padding: 0.5rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 500;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: #2c5aa0;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1e3a8a;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #f0f0f0;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.btn-secondary:hover {
+    background: #e0e0e0;
+}
+
+.btn-login, .btn-register {
+    background: transparent;
+    border: 2px solid #2c5aa0;
+    color: #2c5aa0;
+}
+
+.btn-login:hover, .btn-register:hover {
+    background: #2c5aa0;
+    color: white;
+}
+
+.btn-logout {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-logout:hover {
+    background: #c82333;
+}
+
+/* Hero Section with Background Image */
+/* Hero Section - Use the working path from your debug page */
+/* Hero Section - Dark Overlay */
+.hero {
+    background: 
+        linear-gradient(135deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)),
+        url('images/resident7.jpg')
+        center/cover;
+    color: white;
+    padding: 5rem 5%;
+    text-align: center;
+    position: relative;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 800px;
+    z-index: 2;
+    position: relative;
+}
+
+.hero-content h2 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.95;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    font-weight: 300;
+}
+
+.search-bar {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 0.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 1rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    background: transparent;
+}
+
+.search-bar input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.search-bar input::placeholder {
+    color: #666;
+}
+
+.search-bar input::placeholder {
+    color: #666;
+}
+/* Filters Section */
+.filters {
+    padding: 2rem 5%;
+    background: #fff;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: end;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 150px;
+}
+
+.filter-group label {
+    font-weight: 600;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.filter-group input, .filter-group select {
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.filter-group input:focus, .filter-group select:focus {
+    outline: none;
+    border-color: #2c5aa0;
+    box-shadow: 0 0 0 2px rgba(44, 90, 160, 0.1);
+}
+
+/* Listings Section */
+.listings, .post-listing, .roommates, .favorites {
+    padding: 3rem 5%;
+}
+
+.listings h3, .post-listing h3, .roommates h3, .favorites h3 {
+    margin-bottom: 2rem;
+    color: #2c5aa0;
+    font-size: 2rem;
+    text-align: center;
+}
+
+.listings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.listing-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    background: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+}
+
+.listing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+.favorite-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #ccc;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    transition: color 0.3s;
+    z-index: 2;
+}
+
+.favorite-btn:hover, .favorite-btn.active {
+    color: #ff4757;
+}
+
+.listing-images {
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.main-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.listing-card h4 {
+    color: #2c5aa0;
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.listing-price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2c5aa0;
+    margin: 0.5rem 0;
+}
+
+.listing-price::before {
+    content: "Ksh ";
+}
+
+.listing-type {
+    background: #e9ecef;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    color: #495057;
+}
+
+.listing-card p {
+    margin-bottom: 0.5rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+.listing-contact {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.listing-contact p {
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+}
+
+.no-results {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    grid-column: 1 / -1;
+    padding: 3rem;
+    font-size: 1.1rem;
+}
+
+/* Compact Post Listing Form */
+.listing-form {
+    max-width: 600px; /* Reduced from 700px */
+    margin: 1rem auto 0;
+    background: white;
+    padding: 1.5rem; /* Reduced from 2rem */
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.listing-form .form-group {
+    margin-bottom: 1rem; /* Reduced from 1.5rem */
+}
+
+.listing-form .form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.listing-form .form-row .form-group {
+    flex: 1;
+}
+
+.listing-form .form-group label {
+    display: block;
+    margin-bottom: 0.4rem; /* Reduced */
+    font-weight: 600;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.listing-form .form-group input,
+.listing-form .form-group select,
+.listing-form .form-group textarea {
+    width: 100%;
+    padding: 0.65rem; /* Reduced from 0.75rem */
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    transition: border-color 0.3s;
+}
+
+.listing-form .form-group input:focus,
+.listing-form .form-group select:focus,
+.listing-form .form-group textarea:focus {
+    outline: none;
+    border-color: #2c5aa0;
+    box-shadow: 0 0 0 2px rgba(44, 90, 160, 0.1);
+}
+
+.listing-form .form-group textarea {
+    min-height: 80px; /* Reduced from 100px */
+    resize: vertical;
+    font-family: inherit;
+}
+
+/* Compact Amenities Grid */
+.listing-form .amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); /* More compact */
+    gap: 0.5rem; /* Reduced gap */
+    margin: 0.5rem 0; /* Reduced margin */
+}
+
+.listing-form .amenity-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem; /* Reduced gap */
+    padding: 0.4rem; /* Reduced padding */
+    background: #f8f9fa;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    cursor: pointer;
+    font-size: 0.85rem; /* Smaller font */
+}
+
+.listing-form .amenity-item:hover {
+    background: #e9ecef;
+}
+
+.listing-form .amenity-item input[type="checkbox"] {
+    width: auto;
+    transform: scale(1.1); /* Slightly smaller */
+}
+
+/* Compact Image Upload */
+.listing-form .image-upload {
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    padding: 1.5rem; /* Reduced from 2rem */
+    text-align: center;
+    margin-bottom: 1rem;
+    transition: border-color 0.3s;
+    background: #fafafa;
+}
+
+.listing-form .image-upload:hover {
+    border-color: #2c5aa0;
+    background: #f8f9fa;
+}
+
+.listing-form .image-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem; /* Reduced gap */
+    margin-top: 0.8rem; /* Reduced margin */
+    justify-content: center;
+}
+
+.listing-form .preview-image {
+    position: relative;
+    width: 100px; /* Smaller previews */
+    height: 100px;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: 2px solid #e9ecef;
+}
+
+.listing-form .preview-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.listing-form .remove-image {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px; /* Smaller button */
+    height: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+.listing-form .remove-image:hover {
+    background: #c82333;
+}
+
+/* Improved Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    animation: fadeIn 0.3s;
+    overflow-y: auto;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background-color: white;
+    margin: 8% auto;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideIn 0.3s;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: #666;
+    transition: all 0.3s;
+    background: none;
+    border: none;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.close:hover {
+    color: #333;
+    background: #f5f5f5;
+}
+
+.modal-content h3 {
+    margin-bottom: 1.5rem;
+    color: #2c5aa0;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+/* Compact Form Styles */
+.modal-content .form-group {
+    margin-bottom: 1rem;
+}
+
+.modal-content .form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.modal-content .form-group input,
+.modal-content .form-group select {
+    width: 100%;
+    padding: 0.65rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.modal-content .form-group input:focus,
+.modal-content .form-group select:focus {
+    outline: none;
+    border-color: #2c5aa0;
+    box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+}
+
+.modal-content .btn-primary {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* Form Links */
+.form-links {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid #f0f0f0;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.form-links a {
+    color: #2c5aa0;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 0.3rem;
+    transition: color 0.3s;
+}
+
+.form-links a:hover {
+    color: #1e3a8a;
+    text-decoration: underline;
+}
+
+/* Roommate Requests */
+.requests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.request-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Notifications */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 1rem 1.5rem;
+    color: white;
+    border-radius: 5px;
+    z-index: 10000;
+    animation: slideInRight 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    max-width: 400px;
+    word-wrap: break-word;
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.notification-success {
+    background: #28a745;
+}
+
+.notification-error {
+    background: #dc3545;
+}
+
+.notification-info {
+    background: #17a2b8;
+}
+
+/* Footer */
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 2rem 5%;
+    margin-top: 3rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    
+    .nav-links {
+        justify-content: center;
+        gap: 1rem;
+        width: 100%;
+    }
+    
+    #user-menu {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+    
+    .hero {
+        min-height: 60vh;
+        padding: 3rem 5%;
+    }
+    
+    .hero-content h2 {
+        font-size: 2.2rem;
+    }
+    
+    .hero-content p {
+        font-size: 1.1rem;
+    }
+    
+    .search-bar {
+        flex-direction: column;
+    }
+    
+    .listing-form .form-row {
+        flex-direction: column;
+    }
+    
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+    
+    .filter-group {
+        min-width: auto;
+    }
+    
+    .listings-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        margin: 5% auto;
+        padding: 1.5rem;
+        max-width: 90%;
+    }
+    
+    .listing-form .amenities-grid {
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .nav-links a {
+        text-align: center;
+        width: 100%;
+        padding: 0.5rem;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    #auth-buttons {
+        width: 100%;
+        justify-content: center;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .hero-content h2 {
+        font-size: 1.8rem;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+    }
+    
+    .modal-content {
+        margin: 2% auto;
+        padding: 1.25rem;
+        max-width: 95%;
+    }
+    
+    .modal-content h3 {
+        font-size: 1.2rem;
+        margin-bottom: 1.25rem;
+    }
+    
+    .modal-content .form-group {
+        margin-bottom: 0.9rem;
+    }
+    
+    .modal-content .form-group input,
+    .modal-content .form-group select {
+        padding: 0.6rem;
+    }
+    
+    .listing-form {
+        padding: 1rem;
+        margin: 0.5rem auto;
+    }
+    
+    .listing-form .amenities-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 0.3rem;
+    }
+}
+
+/* Error and Loading States */
+.error-message {
+    text-align: center;
+    padding: 2rem;
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: 8px;
+    color: #721c24;
+}
+
+.error-message button {
+    margin-top: 1rem;
+}
+
+.loading {
+    text-align: center;
+    padding: 2rem;
+    color: #666;
+}
+
+.loading::after {
+    content: '...';
+    animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+    0%, 20% { color: rgba(0,0,0,0); text-shadow: .25em 0 0 rgba(0,0,0,0), .5em 0 0 rgba(0,0,0,0); }
+    40% { color: #666; text-shadow: .25em 0 0 rgba(0,0,0,0), .5em 0 0 rgba(0,0,0,0); }
+    60% { text-shadow: .25em 0 0 #666, .5em 0 0 rgba(0,0,0,0); }
+    80%, 100% { text-shadow: .25em 0 0 #666, .5em 0 0 #666; }
+}
